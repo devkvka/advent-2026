@@ -49,9 +49,13 @@ main :: proc() {
         return a.key < b.key
     })
 
+    fmt.println("PART 1:")
     fmt.println("top ids:", counts[:3])
     fmt.println("result:", counts[0].key * counts[1].key * counts[2].key)
 
+    fmt.println()
+
+    fmt.println("PART 2:")
     l := len(counts)-3
     fmt.println("bottom ids:", counts[l:])
     fmt.println("result:", counts[l].key * counts[l+1].key * counts[l+2].key)

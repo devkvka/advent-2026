@@ -1,22 +1,14 @@
 package main
 
-import "core:os"
 import "core:fmt"
 import "core:bytes"
 import "core:slice"
 import "core:strconv"
 
-main :: proc() {
-    if len(os.args) != 2 {
-        fmt.println("Pass puzzle input as arg")
-        return
-    }
+import "common"
 
-    puzzle_input, read_err := os.read_entire_file(os.args[1], context.allocator)
-    if read_err != nil {
-        fmt.println("!-- FATAL: could not read file ", os.args[1], ":", read_err)
-        return
-    }
+main :: proc() {
+    puzzle_input := common.get_puzzle_input()
 
     id_bytes := bytes.split(puzzle_input, {'\n'})
 

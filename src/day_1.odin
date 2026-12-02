@@ -5,10 +5,10 @@ import "core:bytes"
 import "core:slice"
 import "core:strconv"
 
-import "common"
+import "utils"
 
 main :: proc() {
-    puzzle_input := common.get_puzzle_input()
+    puzzle_input := utils.get_puzzle_input()
 
     id_bytes := bytes.split(puzzle_input, {'\n'})
 

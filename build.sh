@@ -1,6 +1,17 @@
 #!/usr/bin/env bash
-rm -rf bin
-mkdir bin
+set -e
+mkdir -p bin
 
-odin build src/day_$1.odin -file -out:bin/day_$1
+build() {
+	odin build "src/day_$1.odin" -file -out:"bin/day_$1"
+}
+
+if [[ $# -eq 0 ]]; then
+	for f in src/day_*.odin; do
+		n=${f#src/day_}
+		build "${n%.odin}"
+	done
+else
+	build "$1"
+fi
 

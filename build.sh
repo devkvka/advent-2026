@@ -2,5 +2,5 @@
 rm -rf bin
 mkdir bin
 
-odin build src/day_1.odin -file -out:bin/day_1
+odin build src/day_$1.odin -file -out:bin/day_$1
 
